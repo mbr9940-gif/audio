@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para você</title> <style>
+        /* Reset básico pra garantir que fica igual em todo celular */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #121212; /* Preto 'suave' tipo Spotify */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Container do Player */
+        .player-container {
+            text-align: center;
+            position: relative;
+        }
+
+        /* O Botão de Play customizado */
+        #playBtn {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Ícone dentro do botão */
+        #playBtn svg {
+            width: 40px;
+            height: 40px;
+            fill: #121212;
+            margin-left: 5px; /* Ajuste fino visual pro triângulo */
+        }
+
+        /* Estado de 'Tocando' - Animação de pulso */
+        .playing #playBtn {
+            transform: scale(0.95);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        /* Texto abaixo do botão */
+        p {
+            color: #888;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="player-container" id="container">
+        <button id="playBtn">
+            <svg id="icon" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+        </button>
+    </div>
+
+    <audio id="audioPlayer" src="WhatsApp-Audio-2026-01-13-at-10.52.11-PM.mp3"></audio> 
+
+    <script>
+        const btn = document.getElementById('playBtn');
+        const icon = document.getElementById('icon');
+        const audio = document.getElementById('audioPlayer');
+        const container = document.getElementById('container');
+        const text = document.getElementById('statusText');
+
+        // Ícones em SVG pra não depender de biblioteca externa
+        const playIcon = '<path d="M8 5v14l11-7z"/>';
+        const pauseIcon = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+
+        btn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                container.classList.add('playing');
+                icon.innerHTML = pauseIcon;
+                icon.style.marginLeft = "0"; // Corrige o centro
+            } else {
+                audio.pause();
+                container.classList.remove('playing');
+                icon.innerHTML = playIcon;
+                icon.style.marginLeft = "5px"; // Corrige visual do play
+            }
+        });
+
+        // Quando o áudio acabar sozinho
+        audio.addEventListener('ended', () => {
+            container.classList.remove('playing');
+            icon.innerHTML = playIcon;
+            icon.style.marginLeft = "5px";
+        });
+    </script>
+</body>
+</html>
